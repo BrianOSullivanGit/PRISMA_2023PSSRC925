@@ -101,7 +101,7 @@ The objective is therefore to identify the smallest number of clusters that adeq
 After k is chosen, hierarchical clustering of the SOM codebook vectors is performed using the base R stats::cutree function.
 
 ```{r, fig.align = "center"}
-
+# 
 
 # Secondary clustering to reduce number of clusters to a more useful number
 # Look at WCSS to pick optimal number of clusters ("elbow-point")

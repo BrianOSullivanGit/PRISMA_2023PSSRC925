@@ -1194,8 +1194,8 @@ tm_shape(repIrl, bbox = bbox_new) + tm_lines(lwd = 0.1) + tm_shape(tmpSf[grep("L
 
 # Driver densities
 # Display the AMR driver densities within the impact zone of the lough.
-driverDensitiesAroundWaterbody(st_zm(cSegment), impactZoneBufferMetres, "totalCattle", edSfAVA42)
-driverDensitiesAroundWaterbody(st_zm(cSegment), impactZoneBufferMetres, "individualSepticTank", edSfSAP2022T6T7ED_2022)
+driverDensitiesAroundWaterbody(st_zm(cSegment), impactZoneBufferMetres, "totalCattle", st_transform(edSfAVA42, crs=29903))
+driverDensitiesAroundWaterbody(st_zm(cSegment), impactZoneBufferMetres, "individualSepticTank", st_transform(edSfSAP2022T6T7ED_2022, crs=29903))
 
 ```
 
@@ -1414,7 +1414,7 @@ ielFacilities = st_transform(ielFacilities, crs=29903)
 
 # Get the WWTP emission points to the lake
 # For reference, get all WWTP emission points (including those with full tirtinary treatment)
-epSubset=unique(unlist(st_intersects(st_buffer(sfWfdLakeWaterBodies[lakesSubset,],40),wwEp)))
+epSubset=unique(unlist(st_intersects(st_buffer(sfWfdLakeWaterBodies[lakesSubset,],40),st_transform(wwEp,crs=29903))))
 
 # WWTP Agglomeration
 wwtpAgglomSubset = wwtpAgglomerations[match(sub("-.*","",unique(wwEp[epSubset,]$RegNo)),wwtpAgglomerations$RegCd),]
@@ -1507,9 +1507,8 @@ tm_layout(legend.outside = TRUE,legend.position = c("right", "top"),
 
 
 # Driver densities around lake
-driverDensitiesAroundWaterbody(st_centroid(st_union(lkMno)), 5000, "individualSepticTank", edSfSAP2022T6T7ED_2022)
-driverDensitiesAroundWaterbody(st_centroid(st_union(lkMno)), 5000, "totalCattle", edSfAVA42)
-
+driverDensitiesAroundWaterbody(st_centroid(st_union(lkMno)), 5000, "individualSepticTank", st_transform(edSfSAP2022T6T7ED_2022, crs=29903))
+driverDensitiesAroundWaterbody(st_centroid(st_union(lkMno)), 5000, "totalCattle", st_transform(edSfAVA42, crs=29903))
 
 ```
 
